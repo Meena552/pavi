@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Pavi</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    font-family: 'Comic Sans MS', cursive;
+}
+
+/* ================= PAGE 1 ================= */
+#page1 {
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9a4d, #ff5fa2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.teddy-box {
+    background: #fff;
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 0 30px rgba(255, 0, 100, 0.6);
+    animation: bounce 2s infinite;
+}
+
+.teddy-box img {
+    width: 180px;
+}
+
+.teddy-box h2 {
+    color: #ff4081;
+    margin-top: 10px;
+}
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* ================= PAGE 2 ================= */
+#page2 {
+    display: none;
+    height: 100vh;
+    background: url("https://images.unsplash.com/photo-1519681393784-d120267933ba") center/cover no-repeat;
+    position: relative;
+}
+
+.smoke {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(255,255,255,0.08), rgba(0,0,0,0.75));
+}
+
+/* ================= OLD PAPER ================= */
+.paper {
+    position: absolute;
+    top: 22%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #f3e2c7;
+    padding: 40px;
+    width: 380px;
+    border: 3px solid #b08968;
+    font-size: 26px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.8);
+}
+
+/* typing cursor */
+.cursor {
+    display: inline-block;
+    width: 2px;
+    background: black;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* ================= PAGE 3 ================= */
+#page3 {
+    display: none;
+    height: 100vh;
+    background: black;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#page3 img {
+    width: 260px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px gold;
+}
+
+#page3 h1 {
+    margin-top: 15px;
+    color: gold;
+    font-size: 36px;
+    text-shadow: 0 0 10px red;
+}
+
+/* ================= HEART STAMPS ================= */
+.heart {
+    position: absolute;
+    color: red;
+    font-size: 22px;
+    animation: pop 1.5s ease-out forwards;
+}
+
+@keyframes pop {
+    0% { transform: scale(0); opacity: 1; }
+    100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* ================= ROSE PETALS ================= */
+.petal {
+    position: absolute;
+    top: -50px;
+    font-size: 22px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 BACKGROUND MUSIC -->
+<audio id="bgMusic" src="music.mp3" loop></audio>
+
+<!-- ================= PAGE 1 ================= -->
+<div id="page1">
+    <div class="teddy-box" onclick="startMagic()">
+        <img src="teddy.jpg">
+        <h2>Click Here to See the Magic</h2>
+    </div>
+</div>
+
+<!-- ================= PAGE 2 ================= -->
+<div id="page2">
+    <div class="smoke"></div>
+
+    <div class="paper">
+        <span id="typedText"></span><span class="cursor"></span>
+    </div>
+</div>
+
+<!-- ================= PAGE 3 ================= -->
+<div id="page3">
+    <img src="pavi.jpeg">
+    <h1>🎆 Happy Birthday 🎆</h1>
+</div>
+
+<script>
+const message =
+"Happy Birthday Pavi 💖\n\n" +
+"Happy Long Life To You.\n" +
+"May your days be filled with joy,\n" +
+"smiles, love and success.\n\n" +
+"Stay blessed always ✨";
+
+let index = 0;
+
+function startMagic() {
+    document.getElementById("bgMusic").play();
+
+    document.getElementById("page1").style.display = "none";
+    document.getElementById("page2").style.display = "block";
+
+    // 🌹 Rose petals
+    for (let i = 0; i < 35; i++) {
+        let petal = document.createElement("div");
+        petal.className = "petal";
+        petal.innerHTML = "🌹";
+        petal.style.left = Math.random() * 100 + "vw";
+        petal.style.animationDuration = (3 + Math.random() * 5) + "s";
+        document.body.appendChild(petal);
+    }
+
+    typeWriter();
+}
+
+function typeWriter() {
+    if (index < message.length) {
+        const area = document.getElementById("typedText");
+
+        if (message[index] === "\n") {
+            area.innerHTML += "<br>";
+        } else {
+            area.innerHTML += message[index];
+        }
+
+        // 💖 Heart stamp effect
+        if (Math.random() > 0.85) {
+            let heart = document.createElement("div");
+            heart.className = "heart";
+            heart.innerHTML = "💖";
+            heart.style.left = (window.innerWidth / 2 + Math.random() * 120 - 60) + "px";
+            heart.style.top = (window.innerHeight / 2 + Math.random() * 80 - 40) + "px";
+            document.getElementById("page2").appendChild(heart);
+            setTimeout(() => heart.remove(), 1500);
+        }
+
+        index++;
+        setTimeout(typeWriter, 60); // typing speed
+    }
+    else {
+        // ✅ TEXT COMPLETED → wait 20 seconds → next page
+        setTimeout(() => {
+            document.getElementById("page2").style.display = "none";
+            document.getElementById("page3").style.display = "flex";
+        }, 2000);
+    }
+}
+</script>
+
+</body>
+</html>
